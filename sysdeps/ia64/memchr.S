@@ -142,6 +142,8 @@ ENTRY(__memchr)
 (p[MEMLAT+1])	add	ret0 = -8, ret0;;
 (p[MEMLAT+2])	add	ret0 = -8, ret0;;
 .l4:
+	cmp.geu	p6, p0 = ret0, last	// past the last byte: not found
+(p6)	br.cond.spnt	.notfound ;;
 	mov     addr[MEMLAT+2] = ret0
 	ld8	tmp = [ret0];;		// load the first unchecked 8byte
 	xor	aux[1] = tmp, chrx8;;
