@@ -1086,7 +1086,7 @@ rtld_chain_load (struct link_map *main_map, char *argv0)
   if (rtld_main_map_is_dynamic (main_map))
     return;
 
-  const char *rtld_soname = l_soname (&_dl_rtld_map);
+  const char *rtld_soname = l_soname (&GL(dl_rtld_map));
   const char *pathname = _dl_argv[0];
   if (argv0 != NULL)
     _dl_argv[0] = argv0;
@@ -1111,7 +1111,7 @@ rtld_execfd_check (struct link_map *main_map)
 {
   if (!rtld_main_map_is_dynamic (main_map))
     _dl_fatal_printf ("%s: cannot execute a statically linked binary"
-		      " from a descriptor\n", l_soname (&_dl_rtld_map));
+		      " from a descriptor\n", l_soname (&GL(dl_rtld_map)));
 }
 
 /* Called to complete the initialization of the link map for the main
